@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<title>Mine oppskrifter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc61a">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oppskrifter">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Mitr:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1a16,#f6efe4);--mut:light-dark(#6a6258,#b5aa9a);--line:light-dark(#e6e1d9,#3a332b);--field:light-dark(#ffc61a,#3d2e00);--red:light-dark(#c81e17,#ff7a6b);--btn:light-dark(#1d1a16,#ffc61a);--btnk:light-dark(#fff,#1d1a16);--soft:light-dark(#fff4cc,#2a2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:Mitr,Figtree,sans-serif;font-weight:500;line-height:1.12;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,8vw,44px)}h2{font-size:23px;margin:30px 0 8px}h3{font-size:19px}
+button,input,textarea{font:inherit;color:inherit}input,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 15px;font-weight:600}
+button.go{background:var(--btn);color:var(--btnk);border-color:var(--btn)}button.bad{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:720px;margin:auto;padding-inline:18px}
+.top{background:var(--field);padding-block:18px 20px;overflow:hidden}.top .w{position:relative}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Kollasj av CC0-bilder fra Wikimedia Commons, se bilder.txt */
+.top.foto{color:#fff;text-shadow:0 1px 5px #000c;height:clamp(290px,34vw,400px);padding:0;background:linear-gradient(#0009,#0000 34%,#0000 48%,#000c),url(header-m.jpg) center/cover #1d1a16}
+.foto .hero{display:block;height:100%}.foto .hero>div{height:100%;display:flex;flex-direction:column;padding-block:8px 8px}.foto h1{margin-top:auto}
+@media(min-width:700px){.top.foto{background-image:linear-gradient(#0009,#0000 34%,#0000 48%,#000c),url(header.jpg)}}
+/* Oppskriftene ligger i oppskrifter.json og endres der, ikke på siden */
+[data-a=new],[data-a=edit],[data-a=del]{display:none}
+</style></head><body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,38%);align-items:end;gap:8px}.hero svg{width:100%;display:block;margin-bottom:-20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:14px 4px}.chips button{flex:none}.chips [aria-pressed=true]{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
+.card{display:block;width:100%;text-align:left;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:17px 0;font-weight:400}.card h3{font-size:21px;margin-bottom:4px}
+.back{background:none;border:0;padding:0;margin-bottom:6px}
+ul.ing{list-style:none;margin:0;padding:0}.ing label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);padding-block:6px}.ing input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--red)}.ing :checked+span{text-decoration:line-through;color:var(--mut)}
+ol{padding-left:26px;margin:8px 0 24px}li{margin-bottom:9px}
+.t{display:inline-flex;align-items:center;min-height:36px;padding:2px 11px;background:var(--soft);border-color:var(--red);color:var(--red)}
+.serv{display:flex;align-items:center;gap:12px}.serv button{width:46px;padding:0;font-size:22px}
+.cook{font-size:21px}.cook li{margin-bottom:17px}.cook h1{margin:4px 0 16px}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:16px 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--red)}
+label.f{display:block;font-weight:600;margin-top:17px}label.f small{display:block;font-weight:400;font-size:14.5px;color:var(--mut);margin-bottom:5px}
+#timers{position:fixed;inset:auto 0 0;background:var(--btn);color:var(--btnk)}#timers:empty{display:none}#timers div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:auto;padding:7px 18px}#timers b{font-size:22px;font-variant-numeric:tabular-nums}#timers button{background:none;color:inherit;border-color:currentColor}
+#msg{position:fixed;left:16px;right:16px;bottom:74px;max-width:500px;margin:auto;background:var(--red);color:var(--bg);padding:13px 16px;border-radius:12px;font-weight:600}#msg:empty{display:none}
+</style>
+<main id="app"><div class="top"><div class="w"><h1>Mine oppskrifter</h1><p>Henter oppskriftene …</p></div></div></main>
+<div id="timers" aria-live="off"></div><div id="msg" role="status"></div>
+<script>
+// Leser oppskrifter.json. Favoritter og notater lagres bare i nettleseren på denne enheten.
+window.claude={use:async()=>{
+ const KEY='oppskrifter-mine';let base=[],cb,mine={};
+ try{mine=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ const send=()=>cb({metadata:{fromCache:false},docs:base.map(r=>({id:r.id,data:()=>({...r,...mine[r.id]})}))});
+ return{collection:()=>({onSnapshot(ok,bad){cb=ok;fetch('oppskrifter.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{base=d;send()}).catch(bad);return()=>{}}}),
+  doc:p=>({async update(d){const id=p.split('/')[1];mine[id]={...mine[id],...d};localStorage.setItem(KEY,JSON.stringify(mine));send()}})}}};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,list=null,fail='',S={v:'list',id:'',q:'',tag:'',serv:0,step:0,tick:{},draft:null,timers:[]},del=false,ac=null,lock=null;
+const R=()=>(list||[]).find(r=>r.id===S.id);
+const FR={'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3},NUM=/^(\d+(?:[.,]\d+)?)?([¼½¾⅓⅔])?\s*(.*)$/s;
+function amt(t,k){const m=NUM.exec(t);if(k===1||!m||(!m[1]&&!m[2]))return t;
+  const n=(parseFloat((m[1]||'0').replace(',','.'))+(FR[m[2]]||0))*k,u=m[3].split(' ')[0];let o;
+  if(/^(g|ml)$/.test(u))o=n>=50?Math.round(n/5)*5:Math.round(n);
+  else if(/^(dl|l|kg)$/.test(u))o=String(Math.round(n*10)/10).replace('.',',');
+  else{const q=Math.max(1,Math.round(n*4)),w=q>>2;o=(w||'')+['','¼','½','¾'][q%4]}
+  return o+' '+m[3]}
+const rich=(t,k,title)=>esc(t).replace(/\{([^{}]+)\}/g,(_,a)=>amt(a,k)).replace(/\[(\d+) (min|sek)\]/g,(_,n,u)=>`<button class="t" data-a="timer" data-s="${n*(u==='min'?60:1)}" data-n="${esc(title)}">Start ${n} ${u}</button>`);
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function steps(t){const L=lines(t),o=[];if(!L.some(x=>x[0]==='#'))return L.map((x,i)=>({t:'Steg '+(i+1),s:[x]}));
+  for(const x of L){if(x[0]==='#')o.push({t:x.replace(/^#+\s*/,''),s:[]});else{if(!o.length)o.push({t:'Forberedelser',s:[]});o.at(-1).s.push(x)}}return o}
+const ingHtml=(r,k)=>{let h='',open=false;lines(r.ing).forEach((x,i)=>{if(x[0]==='#'){h+=(open?'</ul>':'')+`<h3 style="margin-top:20px">${esc(x.replace(/^#+\s*/,''))}</h3><ul class="ing">`;open=true}else{if(!open){h+='<ul class="ing">';open=true}h+=`<li style="margin:0"><label><input type="checkbox" data-i="${i}" ${S.tick[r.id+i]?'checked':''}><span>${rich(amt(x,k),k,'')}</span></label></li>`}});return h+(open?'</ul>':'')};
+const tagsOf=r=>String(r.tags||'').split(',').map(x=>x.trim()).filter(Boolean);
+const say=(t,ms=4000)=>{$('#msg').textContent=t;clearTimeout(say.t);if(ms)say.t=setTimeout(()=>$('#msg').textContent='',ms)};
+
+const V={
+list(){const q=S.q.toLowerCase(),tags=[...new Set((list||[]).flatMap(tagsOf))].sort();
+  return `<div class="top foto"><div class="w hero"><div><a href="https://willemkooyman.com/" style="display:inline-block;padding:10px 0;font-weight:600;color:inherit;text-decoration:none">‹ Hjem</a><h1>Mine oppskrifter</h1><p style="margin:8px 0 12px">${list?list.length+(list.length===1?' oppskrift':' oppskrifter'):'Henter …'}</p></div></div></div>
+  <div class="w" style="padding-top:16px"><div class="row" style="flex-wrap:nowrap"><input id="q" type="search" aria-label="Søk" placeholder="Søk rett eller ingrediens" value="${esc(S.q)}"><button class="go" data-a="new" style="flex:none">Ny</button></div>
+  ${tags.length?`<div class="chips"><button data-a="tag" data-t="" aria-pressed="${!S.tag}">Alle</button><button data-a="tag" data-t="*" aria-pressed="${S.tag==='*'}">Favoritter</button>${tags.map(t=>`<button data-a="tag" data-t="${esc(t)}" aria-pressed="${S.tag===t}">${esc(t)}</button>`).join('')}</div>`:''}<div id="rows">${V.rows()}</div></div>`},
+rows(){if(fail)return `<p>${esc(fail)}</p><button data-a="retry">Prøv igjen</button>`;if(!list)return'<p class="mut">Henter oppskriftene …</p>';
+  const q=S.q.toLowerCase(),f=list.filter(r=>(!S.tag||(S.tag==='*'?r.fav:tagsOf(r).includes(S.tag)))&&(!q||[r.title,r.desc,r.ing,r.tags].join(' ').toLowerCase().includes(q)));
+  if(!list.length)return'<h2>Ingen oppskrifter ennå</h2><p></p>';
+  return f.map(r=>`<button class="card" data-a="open" data-id="${esc(r.id)}"><h3>${esc(r.title)}${r.fav?' <span style="color:var(--red)" aria-label="favoritt">♥</span>':''}</h3><span class="mut">${[r.time,r.servings+' porsjoner',r.tags].filter(Boolean).map(esc).join(' · ')}</span></button>`).join('')||'<p>Ingen treff. Prøv et annet søk.</p>'},
+recipe(){const r=R();if(!r)return list?`<div class="w" style="padding-top:20px"><h2>Fant ikke oppskriften</h2><button data-a="home">Til oversikten</button></div>`:V.list();
+  const n=S.serv||r.servings,k=n/r.servings;
+  return `<div class="top"><div class="w"><button class="back" data-a="home">‹ Alle oppskrifter</button><h1>${esc(r.title)}</h1><p style="margin:10px 0 14px">${esc(r.desc)}</p><div class="row"><button class="go" data-a="cook">Start å lage mat</button><button data-a="fav" aria-pressed="${!!r.fav}">${r.fav?'♥ Favoritt':'♡ Favoritt'}</button></div></div></div>
+  <div class="w"><div class="row" style="justify-content:space-between;margin-top:18px"><div class="serv"><button data-a="less" aria-label="Færre porsjoner">−</button><b>${n} porsjoner</b><button data-a="more" aria-label="Flere porsjoner">+</button></div><span class="mut">${esc(r.time)}</span></div>
+  <h2>Ingredienser</h2>${ingHtml(r,k)}
+  <h2>Slik gjør du</h2>${steps(r.steps).map((s,i)=>`<h3>${i+1}. ${esc(s.t)}</h3><ol>${s.s.map(x=>`<li>${rich(x,k,s.t)}</li>`).join('')}</ol>`).join('')}
+  ${r.tips?`<h2>Tips</h2><ul style="padding-left:22px">${lines(r.tips).map(x=>`<li>${rich(x,k,'')}</li>`).join('')}</ul>`:''}
+  <h2><label for="note">Mine notater</label></h2><textarea id="note" rows="3" placeholder="Hva vil du gjøre annerledes neste gang?">${esc(r.note)}</textarea>
+  <div class="row" style="margin-top:22px"><button data-a="edit">Rediger</button><button class="bad" data-a="del">${del?'Trykk igjen for å slette':'Slett'}</button></div></div>`},
+cook(){const r=R();if(!r)return V.recipe();const L=steps(r.steps),i=Math.min(S.step,L.length-1),s=L[i],k=(S.serv||r.servings)/r.servings;if(!s)return V.recipe();
+  return `<div class="w cook" style="padding-top:14px"><div class="row" style="justify-content:space-between;font-size:17px"><span>Steg ${i+1} av ${L.length}</span><button data-a="stop">Avslutt</button></div><div class="bar"><i style="width:${(i+1)/L.length*100}%"></i></div>
+  <h1>${esc(s.t)}</h1><ol>${s.s.map(x=>`<li>${rich(x,k,s.t)}</li>`).join('')}</ol>
+  <div class="row" style="flex-wrap:nowrap"><button data-a="prev" ${i?'':'disabled style="opacity:.4"'}>Forrige</button><button class="go" data-a="next" style="flex:1;min-height:56px">${i<L.length-1?'Neste: '+esc(L[i+1].t):'Ferdig'}</button></div>
+  <details style="margin-top:26px;font-size:17px"><summary style="padding:10px 0;font-weight:600">Vis ingrediensene</summary>${ingHtml(r,k)}</details></div>`},
+edit(){const d=S.draft,f=(id,l,h,rows)=>`<label class="f" for="d-${id}">${l}${h?`<small>${h}</small>`:''}</label>`+(rows?`<textarea id="d-${id}" rows="${rows}">${esc(d[id])}</textarea>`:`<input id="d-${id}" value="${esc(d[id])}" ${id==='servings'?'type="number" min="1" inputmode="numeric"':''}>`);
+  return `<div class="top"><div class="w"><h1>${d.id?'Rediger oppskrift':'Ny oppskrift'}</h1></div></div><div class="w">
+  ${f('title','Navn')}${f('desc','Kort beskrivelse')}${f('servings','Antall porsjoner')}${f('time','Tid','For eksempel: ca. 45 min')}${f('tags','Kategorier','Skill med komma: kylling, thai, middag')}
+  ${f('ing','Ingredienser','Én per linje, med mengden først: 2 ss soyasaus. Skriv # foran en overskrift, som # Saus.',9)}
+  ${f('steps','Slik gjør du','Skriv # foran navnet på hvert steg, og ett punkt per linje under. [10 min] blir en tidtaker. Mengder i {klammer}, som {2 ss}, følger antall porsjoner.',12)}${f('tips','Tips','Ett per linje',3)}
+  <div class="row" style="margin-top:22px"><button class="go" data-a="save">Lagre</button><button data-a="cancel">Avbryt</button></div></div>`}};
+const draw=top=>{app.innerHTML=V[S.v]();if(top)scrollTo(0,0)};
+const go=id=>{S.id=id;S.v=id?'recipe':'list';S.serv=0;S.step=0;del=false;draw(true)};
+const nav=id=>{const h=id?'#'+id:'';if(location.hash===h)go(id);else location.hash=id};
+addEventListener('hashchange',()=>{if(S.v!=='edit')go(location.hash.slice(1))});
+async function put(id,data,isNew){if(!db){say('Ikke lagret: får ikke kontakt med lagringen.');return false}try{await db.doc('recipes/'+id)[isNew?'set':'update'](data);return true}catch(e){say('Ikke lagret. Prøv igjen.');return false}}
+const wake=async on=>{try{if(on)lock=await navigator.wakeLock.request('screen');else{await lock?.release();lock=null}}catch(e){}};
+const beep=()=>{try{for(let i=0;i<5;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.5);o.stop(ac.currentTime+i*.5+.28)}}catch(e){}try{navigator.vibrate?.([300,150,300])}catch(e){}};
+const tick=()=>{const now=Date.now();for(const t of S.timers)if(!t.done&&now>=t.end){t.done=true;beep()}
+  $('#timers').innerHTML=S.timers.map((t,i)=>{const s=Math.max(0,Math.ceil((t.end-now)/1000));return `<div><span>${esc(t.n)}</span><b>${t.done?'Ferdig!':(s/60|0)+':'+String(s%60).padStart(2,'0')}</b><button data-a="tstop" data-i="${i}">${t.done?'OK':'Stopp'}</button></div>`}).join('')};
+setInterval(()=>S.timers.some(t=>!t.done)&&tick(),500);
+const A={
+open:b=>nav(b.dataset.id),home:()=>nav(''),retry:()=>connect(),
+tag(b){S.tag=b.dataset.t;draw()},
+less(){const r=R();S.serv=Math.max(1,(S.serv||r.servings)-1);draw()},more(){const r=R();S.serv=(S.serv||r.servings)+1;draw()},
+async fav(){const r=R();await put(r.id,{fav:!r.fav})},
+cook(){S.v='cook';S.step=0;wake(true);draw(true)},stop(){S.v='recipe';wake(false);draw(true)},
+prev(){S.step--;draw(true)},next(){if(S.step>=steps(R().steps).length-1)return A.stop();S.step++;draw(true)},
+timer(b){try{ac??=new AudioContext();ac.resume()}catch(e){}S.timers.push({n:b.dataset.n,end:Date.now()+b.dataset.s*1000});tick()},
+tstop(b){S.timers.splice(+b.dataset.i,1);tick()},
+new(){S.draft={title:'',desc:'',servings:4,time:'',tags:'',ing:'',steps:'',tips:''};S.v='edit';draw(true)},
+edit(){const r=R();S.draft={id:r.id,title:r.title,desc:r.desc,servings:r.servings,time:r.time,tags:r.tags,ing:r.ing,steps:r.steps,tips:r.tips};S.v='edit';draw(true)},
+cancel(){const id=S.draft.id||'';S.draft=null;S.v='list';go(id)},
+async save(b){const {id:old,...d}=S.draft;d.title=String(d.title).trim();if(!d.title){say('Skriv inn et navn først.');$('#d-title').focus();return}
+  d.servings=Math.max(1,parseInt(d.servings)||4);for(const k in d)d[k]??='';
+  const id=old||d.title.toLowerCase().replace(/[æå]/g,'a').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Math.random().toString(36).slice(2,6);
+  b.disabled=true;if(await put(id,old?d:{...d,note:'',fav:false},!old)){S.draft=null;S.v='list';say('Lagret',2000);nav(id)}else b.disabled=false},
+async del(){if(!del){del=true;draw();return}const id=S.id;try{await db.doc('recipes/'+id).delete();say('Slettet',2500);nav('')}catch(e){say('Kunne ikke slette. Prøv igjen.')}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;$('#rows').innerHTML=V.rows()}else if(t.id.startsWith('d-'))S.draft[t.id.slice(2)]=t.value;else if(t.dataset.i)S.tick[S.id+t.dataset.i]=t.checked});
+document.addEventListener('change',async e=>{if(e.target.id==='note'&&await put(S.id,{note:e.target.value}))say('Notatet er lagret',2000)});
+let off=null,later=0,first=true; // wait before redrawing, so a tap in progress is not lost
+async function connect(){fail='';off?.();off=null;const slow=setTimeout(()=>{if(!list){fail='Dette tar lang tid. Sjekk nettet.';if(S.v==='list')draw()}},10000);
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(slow);fail='Får ikke hentet oppskriftene. Last siden på nytt.';S.v==='edit'||draw();return}
+  off=db.collection('recipes').onSnapshot(s=>{clearTimeout(slow);if(!s.docs.length&&s.metadata?.fromCache&&!list)return;fail='';
+    list=s.docs.map(d=>({servings:4,...d.data(),id:d.id})).map(r=>({...r,servings:+r.servings||4})).sort((a,b)=>String(a.title).localeCompare(String(b.title),'no'));
+    clearTimeout(later);later=setTimeout(()=>{if(S.v==='edit'||document.activeElement?.id==='note')return;if(document.activeElement?.id==='q')$('#rows').innerHTML=V.rows();else draw()},first?0:400);first=false},
+   ()=>{clearTimeout(slow);if(!list){fail='Får ikke hentet oppskriftene akkurat nå.';S.v==='edit'||draw()}})}
+const start=d=>{if(d?.v)Object.assign(S,d);else{S.id=location.hash.slice(1);if(S.id)S.v='recipe'}draw();tick();connect()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>
