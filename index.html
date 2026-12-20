@@ -28,6 +28,9 @@ button.go{background:var(--btn);color:var(--btnk);border-color:var(--btn)}button
 .top.foto{color:#fff;text-shadow:0 1px 5px #000c;height:clamp(290px,34vw,400px);padding:0;background:linear-gradient(#0009,#0000 34%,#0000 48%,#000c),url(header-m.jpg) center/cover #1d1a16}
 .foto .hero{display:block;height:100%}.foto .hero>div{height:100%;display:flex;flex-direction:column;padding-block:8px 8px}.foto h1{margin-top:auto}
 @media(min-width:700px){.top.foto{background-image:linear-gradient(#0009,#0000 34%,#0000 48%,#000c),url(header.jpg)}}
+/* Toppen på én oppskrift: feltet "bilde" i oppskrifter.json, ellers kollasjen */
+.top.rett{--b:url(header.jpg);height:auto;min-height:clamp(400px,34vw,520px);display:flex;background:linear-gradient(#0009,#0000 24%,#0000 36%,#000b 72%,#000d),var(--b) center 42%/cover #1d1a16}
+.rett>.w{width:100%;margin-block:0;display:flex;flex-direction:column;align-items:flex-start;padding-block:8px 22px}.rett h1{margin-top:auto;padding-top:150px}.rett button{text-shadow:none}.rett .back{color:#fff;text-shadow:0 1px 5px #000}.rett [data-a=fav]{color:#1d1a16;background:#fff}.rett .go{background:#ffc61a;color:#1d1a16;border-color:#ffc61a}.mut a{color:inherit}
 /* Oppskriftene ligger i oppskrifter.json og endres der, ikke på siden */
 [data-a=new],[data-a=edit],[data-a=del]{display:none}
 </style></head><body>
@@ -89,12 +92,13 @@ rows(){if(fail)return `<p>${esc(fail)}</p><button data-a="retry">Prøv igjen</bu
   return f.map(r=>`<button class="card" data-a="open" data-id="${esc(r.id)}"><h3>${esc(r.title)}${r.fav?' <span style="color:var(--red)" aria-label="favoritt">♥</span>':''}</h3><span class="mut">${[r.time,r.servings+' porsjoner',r.tags].filter(Boolean).map(esc).join(' · ')}</span></button>`).join('')||'<p>Ingen treff. Prøv et annet søk.</p>'},
 recipe(){const r=R();if(!r)return list?`<div class="w" style="padding-top:20px"><h2>Fant ikke oppskriften</h2><button data-a="home">Til oversikten</button></div>`:V.list();
   const n=S.serv||r.servings,k=n/r.servings;
-  return `<div class="top"><div class="w"><button class="back" data-a="home">‹ Alle oppskrifter</button><h1>${esc(r.title)}</h1><p style="margin:10px 0 14px">${esc(r.desc)}</p><div class="row"><button class="go" data-a="cook">Start å lage mat</button><button data-a="fav" aria-pressed="${!!r.fav}">${r.fav?'♥ Favoritt':'♡ Favoritt'}</button></div></div></div>
+  return `<div class="top foto rett"${/^[\w-]+\.jpg$/.test(r.bilde||'')?` style="--b:url(${r.bilde})"`:''}><div class="w"><button class="back" data-a="home">‹ Alle oppskrifter</button><h1>${esc(r.title)}</h1><p style="margin:10px 0 14px">${esc(r.desc)}</p><div class="row"><button class="go" data-a="cook">Start å lage mat</button><button data-a="fav" aria-pressed="${!!r.fav}">${r.fav?'♥ Favoritt':'♡ Favoritt'}</button></div></div></div>
   <div class="w"><div class="row" style="justify-content:space-between;margin-top:18px"><div class="serv"><button data-a="less" aria-label="Færre porsjoner">−</button><b>${n} porsjoner</b><button data-a="more" aria-label="Flere porsjoner">+</button></div><span class="mut">${esc(r.time)}</span></div>
   <h2>Ingredienser</h2>${ingHtml(r,k)}
   <h2>Slik gjør du</h2>${steps(r.steps).map((s,i)=>`<h3>${i+1}. ${esc(s.t)}</h3><ol>${s.s.map(x=>`<li>${rich(x,k,s.t)}</li>`).join('')}</ol>`).join('')}
   ${r.tips?`<h2>Tips</h2><ul style="padding-left:22px">${lines(r.tips).map(x=>`<li>${rich(x,k,'')}</li>`).join('')}</ul>`:''}
   <h2><label for="note">Mine notater</label></h2><textarea id="note" rows="3" placeholder="Hva vil du gjøre annerledes neste gang?">${esc(r.note)}</textarea>
+  ${r.foto?`<p class="mut" style="font-size:14px;margin-top:26px">Foto: <a href="${esc(r.foto.side)}">${esc(r.foto.av)}</a>, <a href="${esc(r.foto.lisensUrl)}">${esc(r.foto.lisens)}</a>. Beskåret.</p>`:''}
   <div class="row" style="margin-top:22px"><button data-a="edit">Rediger</button><button class="bad" data-a="del">${del?'Trykk igjen for å slette':'Slett'}</button></div></div>`},
 cook(){const r=R();if(!r)return V.recipe();const L=steps(r.steps),i=Math.min(S.step,L.length-1),s=L[i],k=(S.serv||r.servings)/r.servings;if(!s)return V.recipe();
   return `<div class="w cook" style="padding-top:14px"><div class="row" style="justify-content:space-between;font-size:17px"><span>Steg ${i+1} av ${L.length}</span><button data-a="stop">Avslutt</button></div><div class="bar"><i style="width:${(i+1)/L.length*100}%"></i></div>
