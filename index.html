@@ -83,7 +83,7 @@ const say=(t,ms=4000)=>{$('#msg').textContent=t;clearTimeout(say.t);if(ms)say.t=
 
 const V={
 list(){const q=S.q.toLowerCase(),tags=[...new Set((list||[]).flatMap(tagsOf))].sort();
-  return `<div class="top foto"><div class="w hero"><div><a href="https://willemkooyman.com/" style="display:inline-block;padding:10px 0;font-weight:600;color:inherit;text-decoration:none">‹ Hjem</a><h1>Mine oppskrifter</h1><p style="margin:8px 0 12px">${list?list.length+(list.length===1?' oppskrift':' oppskrifter'):'Henter …'}</p></div></div></div>
+  return `<div class="top foto"><div class="w hero"><div><h1>Mine oppskrifter</h1><p style="margin:8px 0 12px">${list?list.length+(list.length===1?' oppskrift':' oppskrifter'):'Henter …'}</p></div></div></div>
   <div class="w" style="padding-top:16px"><div class="row" style="flex-wrap:nowrap"><input id="q" type="search" aria-label="Søk" placeholder="Søk rett eller ingrediens" value="${esc(S.q)}"><button class="go" data-a="new" style="flex:none">Ny</button></div>
   ${tags.length?`<div class="chips"><button data-a="tag" data-t="" aria-pressed="${!S.tag}">Alle</button><button data-a="tag" data-t="*" aria-pressed="${S.tag==='*'}">Favoritter</button>${tags.map(t=>`<button data-a="tag" data-t="${esc(t)}" aria-pressed="${S.tag===t}">${esc(t)}</button>`).join('')}</div>`:''}<div id="rows">${V.rows()}</div></div>`},
 rows(){if(fail)return `<p>${esc(fail)}</p><button data-a="retry">Prøv igjen</button>`;if(!list)return'<p class="mut">Henter oppskriftene …</p>';
